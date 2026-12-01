@@ -397,36 +397,37 @@
 
 
 /* ---------------------------- Voltage Protect Parameter -------------------------- */
+//4串16.8V
 #define EN_VOLATAGE_PROTECT    	       	(1)    														/* 母线电压保护功能使能 */
 #define VBUS_SHUNT_RATIO           			(float)((1.0 + 10.0)/1.0)			// 母线电压分压比(下拉电阻/(上拉电阻+下拉电阻)) 10K/1K
 
 #define VBUS_BASE_X100       ((u32)(VBUS_SHUNT_RATIO*ADC_REFV*100))
 
 //40
-#define VBus_Stb_UVP_V                                          (14.80f)/*unit:v*/
+#define VBus_Stb_UVP_V                                          (14.80f * 0.8)/*unit:v*/
 #define VBus_Stb_UVP_ADC     		       	                    (u16)(VBus_Stb_UVP_V * ADC_REF_VALUE / VBUS_SHUNT_RATIO / ADC_REFV)  		/* 稳态欠压保护阈值*/
 #define VBus_Stb_UVP_FiltMS                                     (100)/*unit:ms*/
 #define VBus_Stb_UVP_FiltMS_COUNT                               (u16)((float)VBus_Stb_UVP_FiltMS*SLOWLOOP_FRE/1000.0f)
                     
-#define VBus_Run_UVP1_V                                         (13.20f)/*unit:v*/
+#define VBus_Run_UVP1_V                                         (13.20f * 0.8)/*unit:v*/
 #define VBus_Run_UVP1_ADC     		       	                      (u16)(VBus_Run_UVP1_V * ADC_REF_VALUE / VBUS_SHUNT_RATIO / ADC_REFV)
 #define VBus_Run_UVP1_FiltMS                                    (500)/*unit:ms*/
 #define VBus_Run_UVP1_FiltMS_COUNT                              (u16)((float)VBus_Run_UVP1_FiltMS*SLOWLOOP_FRE/1000.0f)
 	 
-#define VBus_Run_UVP2_V                                         (8.00f)/*unit:v*/
+#define VBus_Run_UVP2_V                                         (8.00f * 0.8)/*unit:v*/
 #define VBus_Run_UVP2_ADC     		       	                    (u16)(VBus_Run_UVP2_V * ADC_REF_VALUE / VBUS_SHUNT_RATIO / ADC_REFV)
 #define VBus_Run_UVP2_FiltMS                                    (10)/*unit:ms*/
 #define VBus_Run_UVP2_FiltMS_COUNT                              (u16)((float)VBus_Run_UVP2_FiltMS*SLOWLOOP_FRE/1000.0f)
 
     
-#define VBus_OVP_V                                              (24.00f)/*unit:v*/
+#define VBus_OVP_V                                              (24.00f * 0.8)/*unit:v*/
 #define VBus_OVP_ADC     		       	                             (u16)(VBus_OVP_V * ADC_REF_VALUE / VBUS_SHUNT_RATIO / ADC_REFV)
 #define VBus_OVP_FiltMS                                         (300)/*unit:ms*/
 #define VBus_OVP_FiltMS_COUNT                                   (u16)((float)VBus_OVP_FiltMS*SLOWLOOP_FRE/1000.0f)
 
-#define SOC3_MV                     	                        (u32)((18.2)*100)
-#define SOC2_MV                     	                        (u32)((17.2)*100)
-#define SOC1_MV                     	                        (u32)((16.2)*100)
+#define SOC3_MV                     	                        (u32)((18.5)*100 * 0.8)
+#define SOC2_MV                     	                        (u32)((17.5)*100 * 0.8)
+#define SOC1_MV                     	                        (u32)((16.5)*100 * 0.8)
 
 //20
 //#define VBus_Stb_UVP_V                                          (14.80f)/*unit:v*/
