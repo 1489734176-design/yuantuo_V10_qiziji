@@ -197,7 +197,7 @@
 
 //vsp 占空比控制参数
 #define MAX_TOOL_DUTY 		                	(PWM_PRIOD_LOAD)//高电平最大占空比
-#define MIN_TOOL_DUTY 		   		 						(PWM_PRIOD_LOAD*0.15f) //电机最小占空比
+#define MIN_TOOL_DUTY 		   		 						(PWM_PRIOD_LOAD*0.23f) //电机最小占空比
 
 #define TRG_ON_ADC               						300//电机启动触发ADC
 #define MAX_TRG_ADC 		   		   						4000//电机触发最大值
@@ -206,7 +206,7 @@
 	
 //---PMW_duty---限速参数，此处限速VSP调节后的PWM_DUTY范围，即PWM范围 由VSP和LIMIT_MAX_DUTY和VSP和LIMIT_MIN_DUTY同时决定
 
-#define LIMIT_MIN_PWN_DUTY   ((u16)(PWM_PRIOD_LOAD*0.15f)) 
+#define LIMIT_MIN_PWN_DUTY   ((u16)(PWM_PRIOD_LOAD*0.23f)) 
 
 #define LIMIT_MAX_PWN_DUTY   (PWM_PRIOD_LOAD) 
 
@@ -246,25 +246,25 @@
 #define IBus_Avg_REC_MS               (200) //ms
 #define IBus_Avg_REC_MS_CONUT         (u16)((float)IBus_Avg_REC_MS*SLOWLOOP_FRE/1000.0f) 
 
-#define IBus_Avg_OCP1                (40.0f)
+#define IBus_Avg_OCP1                (50.0f)
 #define IBus_Avg_OCP1_AdcValue         (u16)(IBus_Avg_OCP1*CURRENT_ADC_PER_A)
 
 #define IBus_Avg_OCP1_MS               (2000) //ms
 #define IBus_Avg_OCP1_MS_CONUT         (u16)((float)IBus_Avg_OCP1_MS*SLOWLOOP_FRE/1000.0f) 
 	
-#define IBus_Avg_OCP2                 (55.0f)
+#define IBus_Avg_OCP2                 (65.0f)
 #define IBus_Avg_OCP2_AdcValue         (u16)(IBus_Avg_OCP2*CURRENT_ADC_PER_A)
 
 #define IBus_Avg_OCP2_MS               (500) //ms
 #define IBus_Avg_OCP2_MS_CONUT        (u16)((float)IBus_Avg_OCP2_MS*SLOWLOOP_FRE/1000.0f) 
 
-#define IBus_Avg_OCP3                  (70.0f)
+#define IBus_Avg_OCP3                  (80.0f)
 #define IBus_Avg_OCP3_AdcValue         (u16)(IBus_Avg_OCP3*CURRENT_ADC_PER_A)
 
 #define IBus_Avg_OCP3_MS               (80) //ms
 #define IBus_Avg_OCP3_MS_CONUT        (u16)((float)IBus_Avg_OCP3_MS*SLOWLOOP_FRE/1000.0f)
 
-#define IBus_Avg_OCP4                  (80.0f)
+#define IBus_Avg_OCP4                  (90.0f)
 #define IBus_Avg_OCP4_AdcValue         (u16)(IBus_Avg_OCP4*CURRENT_ADC_PER_A)
 
 #define IBus_Avg_OCP4_MS               (5) //ms
@@ -320,17 +320,17 @@
 
 
 
-	#define IBus_Smart_Peak_OCP1                      (60.00)/*unit:a*/
+	#define IBus_Smart_Peak_OCP1                      (70.00)/*unit:a*/
 	#define IBus_Smart_Peak_OCP1_AdcValue             (u16)(IBus_Smart_Peak_OCP1*CURRENT_ADC_PER_A)
 	#define IBus_Smart_Peak_OCP1_MS                   (800) //ms
 	#define IBus_Smart_OCP1_MS_Operation_Value        (u16)(32768.0f/((float)IBus_Smart_Peak_OCP1_MS*SLOWLOOP_FRE/1000.0f))
 
-	#define IBus_Smart_Peak_OCP2                      (70.00)/*unit:a*/
+	#define IBus_Smart_Peak_OCP2                      (80.00)/*unit:a*/
 	#define IBus_Smart_Peak_OCP2_AdcValue             (u16)(IBus_Smart_Peak_OCP2*CURRENT_ADC_PER_A)
 	#define IBus_Smart_Peak_OCP2_MS                   (100) //ms
 	#define IBus_Smart_OCP2_MS_Operation_Value        (u16)(32768.0f/((float)IBus_Smart_Peak_OCP2_MS*SLOWLOOP_FRE/1000.0f))
 		
-	#define IBus_Smart_Peak_OCP3                      (80.00)/*unit:a*/
+	#define IBus_Smart_Peak_OCP3                      (90.00)/*unit:a*/
 	#define IBus_Smart_Peak_OCP3_AdcValue             (u16)(IBus_Smart_Peak_OCP3*CURRENT_ADC_PER_A)
 	#define IBus_Smart_Peak_OCP3_MS                   (10) //ms
 	#define IBus_Smart_OCP3_MS_Operation_Value        (u16)(32768.0f/((float)IBus_Smart_Peak_OCP3_MS*SLOWLOOP_FRE/1000.0f))
